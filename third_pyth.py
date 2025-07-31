@@ -5,3 +5,13 @@ snake()
 # Результат:
 # "Python"
 
+
+def car():
+    print("Chevrolet")
+
+    def model():
+        print("Camaro")
+    
+    model()
+
+car()
