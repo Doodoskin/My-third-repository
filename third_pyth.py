@@ -1,4 +1,7 @@
 def snake():
-    print("Python")
-    
+    print("Python")# То, что должна делать эта функция
+
 snake()
+# Результат:
+# "Python"
+
