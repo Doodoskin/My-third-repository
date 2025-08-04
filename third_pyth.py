@@ -1,19 +1,7 @@
-def snake():
-    print("Python")  # То, что должна делать эта функция
+new_file = open('new test file', 'w')
 
+text = "В этом файле вы ничего полезного не найдёте)"
 
-snake()
-# Результат:
-# "Python"
+new_file.write(text)
 
-
-def car():
-    print("Chevrolet")
-
-    def model():
-        print("Camaro")
-
-    model()
-
-
-car()
+new_file.close()
