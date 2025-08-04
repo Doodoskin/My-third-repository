@@ -1,5 +1,6 @@
 def snake():
-    print("Python")# То, что должна делать эта функция
+    print("Python")  # То, что должна делать эта функция
+
 
 snake()
 # Результат:
@@ -11,7 +12,8 @@ def car():
 
     def model():
         print("Camaro")
-    
+
     model()
+
 
 car()
