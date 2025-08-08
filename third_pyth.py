@@ -1,43 +1,22 @@
-# СПИСКИ (list):
+def calculate():
+    x = float(input("Введите первое число: "))
+    operator = input("Введите оператор (+, -, *, /): ")
+    y = float(input("Введите второе число: "))
 
-shopping_list = ['apples', 'pens',
-                 'oatmeal cookies', 'notepad', 'brushes', 'paint']
+    if operator == '+':
+        result = x + y
+    elif operator == '-':
+        result = x - y
+    elif operator == '*':
+        result = x * y
+    elif operator == '/':
+        if y != 0:
+            result = x / y
+        else:
+            return "Ошибка: деление на ноль"
+    else:
+        return "Ошибка: неверный оператор"
 
-# Изменяемость и индексация СПИСКОВ:
+    return result
 
-# меняем элемент списка по индексу (индексация первого элемента начинается с 0)
-shopping_list[2] = 'candy'
-print(shopping_list)
-# Вывод
-# >> ['apples', 'pens', 'candy', 'notepad', 'brushes', 'paint']
-
-# либо мы можем начать редактировать/выводить и т.д. элементы списка используя отрицательный индекс (Последний элемент списка имеет индекс -1, предпоследний — -2 и так далее)
-print(shopping_list[-1])
-# Вывод
-# >> paint
-
-# Cписок в Python может содержать элементы любого типа (например: другие списки в качестве элементов. Это называется вложенностью, а подобные списки — вложенными)
-# my_nested_list = [['apple','banana'],['paint','brushes']]
-
-# Перебор СПИСКА:
-for item in shopping_list:
-print(item)
-
-# Срезы СПИСКОВ:
-# Общий шаблон срезов таков:
-# Срез берется от индекса START (включительно) и до индекса STOP (не включая его), с шагом STEP. Каждый из параметров START, STOP, STEP может быть опущен
-list_name[START:STOP:STEP]
-
-# Если не указать STOP, в срез попадут элементы от START до самого конца списка, включая последний элемент
-print(shopping_list[2:])
-# Вывод
-# >> ['candy', 'notepad', 'brushes', 'paint']
-
-# Если не указать START, срез начнется с первого элемента списка (под индексом 0)
-print(shopping_list[:2])
-# Вывод
-# >> ['apples', 'pens']
-
-print(shopping_list[:])
-# Вывод
-# >> ['apples', 'pens', 'candy', 'notepad', 'brushes', 'paint'] # если не указать ни начальный, ни конечный индекс, срез вернет весь список целиком
+print(calculate())
