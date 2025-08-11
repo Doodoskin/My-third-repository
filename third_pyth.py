@@ -1,42 +1,23 @@
-import random
-choices = ["rock", "paper", "scissors"]
+todo_list = []
 
-player_wins = 0
-computer_wins = 0
+while True:
+    
+    print("Options:")
+    print("1) Add Task")
+    print("2) Remove Task")
+    print("3) Quit") 
 
-print("Let's play rock, paper, or scissors")
+    choice = input()
 
-while player_wins < 2 and computer_wins < 2:
-
-    player_choice = input("Choose rock, paper, or scissors: ").lower()
-    computer_choice = random.choice(choices)
-
-    print(f"Computer choice: {computer_choice}")
-
-    if (player_choice == "rock" and computer_choice == "scissors") or (player_choice == "scissors" and computer_choice == "paper") or (player_choice == "paper" and computer_choice == "rock"):
-        winner = "Player"
-        print(winner)
-
-    elif (player_choice == "rock" and computer_choice == "rock") or (player_choice == "scissors" and computer_choice == "scissors") or (player_choice == "paper" and computer_choice == "paper"):
-        winner = "Tie"
-        print(winner)
-
-    else:
-        winner = "Computer"
-        print(winner)
-
-    if winner == "Player":
-        player_wins += 1
-        print("You won")
-    elif winner == "Computer":
-        computer_wins += 1
-        print("Computer won")
-    else:
-        print("It's a tie")
-
-    print(f"Current Score - Player: {player_wins}, Computer: {computer_wins}")
-
-    if player_wins > computer_wins:
-        print("Congratulations! You won.")
-    else:
-        print("Computer won!")
+    if choice == "1":
+        print("Adding task")
+        new_task = input()
+        todo_list.append(new_task)
+    elif choice == "2":
+        if  len(todo_list) == 0:
+            print("List empty")
+        else:
+            todo_list.pop()
+    elif choice == "3":
+        print("Quitting")
+        break
