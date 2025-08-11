@@ -1,7 +1,11 @@
-new_file = open('new test file', 'w')
+name = input("Hello! What is your name? ")
+print(f"Nice to meet you, {name}!")
+age_input = input("How old are you? ")
+age = int(age_input)
 
-text = "В этом файле вы ничего полезного не найдёте)"
+bot_age = 3
+age_difference = age - bot_age
+print(f"You are {age_difference} years older than me. I'm only {bot_age} years old!")
 
-new_file.write(text)
-
-new_file.close()
+color = input("What's your favorite color? ")
+print(f"Oh, {color} is a beautiful color!")
