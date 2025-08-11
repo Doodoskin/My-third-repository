@@ -1,23 +1,41 @@
-todo_list = []
+italian_food = ["Pasta Bolognese", "Pepperoni pizza", "Margherita pizza", "Lasagna"]
+indian_food = ["Curry", "Chutney", "Samosa", "Naan"]
 
-while True:
-    
-    print("Options:")
-    print("1) Add Task")
-    print("2) Remove Task")
-    print("3) Quit") 
+def find_meal(name, menu):
+    return name if name in menu else None
 
-    choice = input()
+def select_meal(name, food_type):
+    if food_type == "Italian":
+        return find_meal(name, italian_food)
+    elif food_type == "Indian":
+        return find_meal(name, indian_food)
+    else:
+        return None
 
-    if choice == "1":
-        print("Adding task")
-        new_task = input()
-        todo_list.append(new_task)
-    elif choice == "2":
-        if  len(todo_list) == 0:
-            print("List empty")
-        else:
-            todo_list.pop()
-    elif choice == "3":
-        print("Quitting")
-        break
+def display_available_meals(food_type):
+    if food_type == "Italian":
+        print("Available Italian Meals:")
+        for meal in italian_food:
+            print(meal)
+    elif food_type == "Indian":
+        print("Available Indian Meals:")
+        for meal in indian_food:
+            print(meal)
+    else:
+        print("Invalid food type")
+
+def create_summary(name, amount, type_input):
+  order = select_meal(name, type_input)
+  if order:
+    return f"You ordered {amount} {name}"
+  else:
+    return "Meal not found"
+
+print("Welcome to the Food Order System!")
+type_input = input("Enter the type of food you wants to choose from: ")
+display_available_meals(type_input)
+name_input = input("Enter the name of the meal you want to order: ")
+amount_input = int(input("Enter the quantity you want to order: "))
+
+result = create_summary(name_input, amount_input, type_input)
+print(result)
